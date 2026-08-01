@@ -132,23 +132,23 @@
   /* -------- HERO -------- */
   .hero{
     position:relative; min-height:100vh; display:flex; align-items:flex-end;
-    background:
-      linear-gradient(180deg, rgba(27,24,21,0.15) 0%, rgba(27,24,21,0.55) 78%, rgba(27,24,21,0.82) 100%),
-      radial-gradient(circle at 75% 20%, rgba(227,194,187,0.55), transparent 45%),
-      linear-gradient(135deg, #3a322d 0%, #1b1815 55%, #241f1c 100%);
     color:var(--blanc-pur);
     overflow:hidden;
   }
-  .hero::after{
+  .hero-photo{
+    position:absolute; inset:0; width:100%; height:100%; object-fit:cover;
+    filter:saturate(0.9);
+  }
+  .hero::before{
     content:"";
-    position:absolute; inset:0;
-    background-image:
-      repeating-linear-gradient(115deg, transparent 0 90px, rgba(227,194,187,0.05) 90px 91px);
-    pointer-events:none;
+    position:absolute; inset:0; z-index:1;
+    background:
+      linear-gradient(180deg, rgba(27,24,21,0.25) 0%, rgba(27,24,21,0.6) 78%, rgba(27,24,21,0.85) 100%),
+      radial-gradient(circle at 75% 20%, rgba(227,194,187,0.35), transparent 45%);
   }
   .hero-strand{
     position:absolute; top:0; right:-5%; height:100%; width:60%;
-    opacity:0.5;
+    opacity:0.4; z-index:1;
     animation: floatStrand 14s ease-in-out infinite;
   }
   @keyframes floatStrand{
@@ -156,7 +156,7 @@
     50%{transform:translateY(-18px) rotate(1.2deg);}
   }
   .hero-inner{
-    position:relative; z-index:2;
+    position:relative; z-index:3;
     width:100%; padding:0 6vw 100px;
     display:flex; justify-content:space-between; align-items:flex-end; gap:40px;
   }
@@ -181,7 +181,7 @@
     animation:heroIn 1.4s .5s var(--ease) both;
   }
   .scroll-cue{
-    position:absolute; bottom:34px; left:6vw; z-index:2;
+    position:absolute; bottom:34px; left:6vw; z-index:3;
     display:flex; align-items:center; gap:12px;
     font-size:0.68rem; letter-spacing:0.25em; text-transform:uppercase;
     color:rgba(250,247,244,0.65);
@@ -209,15 +209,15 @@
   /* -------- PRESENTATION -------- */
   .presentation{display:grid; grid-template-columns:0.9fr 1.1fr; gap:100px; align-items:center;}
   .presentation-media{
-    position:relative; aspect-ratio:4/5;
-    background:
-      radial-gradient(circle at 30% 20%, rgba(255,255,255,0.25), transparent 55%),
-      linear-gradient(160deg, var(--rose) 0%, #c9a29a 45%, var(--noir-soft) 100%);
+    position:relative; aspect-ratio:4/5; overflow:hidden;
     border-radius:2px;
   }
+  .presentation-media img{
+    width:100%; height:100%; object-fit:cover;
+  }
   .presentation-media::before{
-    content:"Studio Élégance"; position:absolute; inset:24px;
-    border:1px solid rgba(255,255,255,0.5);
+    content:""; position:absolute; inset:18px;
+    border:1px solid rgba(255,255,255,0.55); pointer-events:none; z-index:1;
   }
   .presentation-media .tag{
     position:absolute; bottom:-30px; left:-30px; background:var(--noir); color:var(--blanc);
@@ -252,8 +252,9 @@
   .ba-before, .ba-after{
     position:absolute; inset:0; display:flex; align-items:flex-end; justify-content:flex-start;
   }
-  .ba-before{background:linear-gradient(200deg,#4a423c,#241f1c 70%);}
-  .ba-after{background:linear-gradient(200deg, var(--rose), #8f5f57 75%); clip-path:inset(0 0 0 50%);}
+  .ba-before img, .ba-after img{width:100%; height:100%; object-fit:cover;}
+  .ba-before img{filter:grayscale(0.85) brightness(0.72) contrast(0.95);}
+  .ba-after{clip-path:inset(0 0 0 50%);}
   .ba-label{
     position:absolute; bottom:18px; font-size:0.68rem; letter-spacing:0.2em; text-transform:uppercase;
     padding:8px 14px; background:rgba(27,24,21,0.55); backdrop-filter:blur(4px);
@@ -290,13 +291,11 @@
   .team-card{text-align:center;}
   .team-avatar{
     aspect-ratio:1; border-radius:50%; margin:0 auto 26px; max-width:190px;
-    display:flex; align-items:center; justify-content:center;
-    background:linear-gradient(150deg, var(--rose) 0%, #cfa39a 55%, var(--noir-soft) 130%);
-    font-family:'Cormorant Garamond',serif; font-size:2.6rem; color:var(--blanc-pur);
-    position:relative; transition:transform .6s var(--ease);
+    overflow:hidden; position:relative; transition:transform .6s var(--ease);
   }
+  .team-avatar img{width:100%; height:100%; object-fit:cover;}
   .team-card:hover .team-avatar{transform:scale(1.05) rotate(-1deg);}
-  .team-avatar::before{content:""; position:absolute; inset:8px; border:1px solid rgba(255,255,255,0.5); border-radius:50%;}
+  .team-avatar::before{content:""; position:absolute; inset:8px; border:1px solid rgba(255,255,255,0.55); border-radius:50%; z-index:1;}
   .team-card h3{font-size:1.4rem; font-weight:500;}
   .team-card .role{font-size:0.72rem; letter-spacing:0.15em; text-transform:uppercase; color:var(--rose-deep); margin:8px 0 14px;}
   .team-card .bio{font-size:0.88rem; color:var(--gris); line-height:1.7;}
@@ -383,6 +382,7 @@
 
 <!-- ===================== HERO ===================== -->
 <section class="hero" id="hero">
+  <img class="hero-photo" src="https://images.unsplash.com/photo-1781450090585-1a511b7066d9?auto=format&fit=crop&w=1800&q=80" alt="Intérieur du salon Studio Élégance">
   <svg class="hero-strand" viewBox="0 0 400 800" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
     <path d="M320 0 C220 140, 380 260, 260 400 C160 520, 340 620, 240 800" stroke="rgba(227,194,187,0.35)" stroke-width="1.5" fill="none"/>
     <path d="M370 0 C270 160, 400 300, 300 440 C210 560, 380 660, 290 800" stroke="rgba(227,194,187,0.18)" stroke-width="1" fill="none"/>
@@ -409,6 +409,7 @@
 <section id="presentation">
   <div class="container presentation">
     <div class="presentation-media reveal">
+      <img src="https://images.unsplash.com/photo-1623171678074-1b04ff0e694f?auto=format&fit=crop&w=1000&q=80" alt="Intérieur du salon avec fauteuils et miroirs">
       <div class="tag"><strong>12</strong>années d'expertise capillaire au cœur de Paris</div>
     </div>
     <div class="presentation-text reveal">
@@ -473,24 +474,24 @@
     <div class="ba-grid">
       <div class="ba-card reveal">
         <div class="ba-slider" data-ba>
-          <div class="ba-before"><span class="ba-label">Avant</span></div>
-          <div class="ba-after"><span class="ba-label">Après</span></div>
+          <div class="ba-before"><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=900&q=80" alt="Avant balayage miel"><span class="ba-label">Avant</span></div>
+          <div class="ba-after"><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=900&q=80" alt="Après balayage miel"><span class="ba-label">Après</span></div>
           <div class="ba-handle"></div>
         </div>
         <p class="ba-caption"><strong>Balayage miel</strong>Coloration & coupe dégradée</p>
       </div>
       <div class="ba-card reveal">
         <div class="ba-slider" data-ba>
-          <div class="ba-before"><span class="ba-label">Avant</span></div>
-          <div class="ba-after"><span class="ba-label">Après</span></div>
+          <div class="ba-before"><img src="https://images.unsplash.com/photo-1649433658557-54cf58577c68?auto=format&fit=crop&w=900&q=80" alt="Avant carré structuré"><span class="ba-label">Avant</span></div>
+          <div class="ba-after"><img src="https://images.unsplash.com/photo-1649433658557-54cf58577c68?auto=format&fit=crop&w=900&q=80" alt="Après carré structuré"><span class="ba-label">Après</span></div>
           <div class="ba-handle"></div>
         </div>
-        <p class="ba-caption"><strong>Carré structuré</strong>Coupe précision & brillance</p>
+        <p class="ba-caption"><strong>Coupe structurée</strong>Précision & brillance</p>
       </div>
       <div class="ba-card reveal">
         <div class="ba-slider" data-ba>
-          <div class="ba-before"><span class="ba-label">Avant</span></div>
-          <div class="ba-after"><span class="ba-label">Après</span></div>
+          <div class="ba-before"><img src="https://images.unsplash.com/photo-1758518727888-ffa196002e59?auto=format&fit=crop&w=900&q=80" alt="Avant ombré rosé"><span class="ba-label">Avant</span></div>
+          <div class="ba-after"><img src="https://images.unsplash.com/photo-1758518727888-ffa196002e59?auto=format&fit=crop&w=900&q=80" alt="Après ombré rosé"><span class="ba-label">Après</span></div>
           <div class="ba-handle"></div>
         </div>
         <p class="ba-caption"><strong>Ombré rosé</strong>Patine & soin kératine</p>
@@ -541,28 +542,28 @@
     </div>
     <div class="team-grid">
       <div class="team-card reveal">
-        <div class="team-avatar">C.</div>
+        <div class="team-avatar"><img src="https://images.unsplash.com/photo-1758518727888-ffa196002e59?auto=format&fit=crop&w=400&q=80" alt="Camille Laurent, fondatrice"></div>
         <h3>Camille Laurent</h3>
         <div class="role">Fondatrice · Coloriste</div>
         <p class="bio">Spécialiste des colorations sur-mesure et des balayages naturels.</p>
       </div>
       <div class="team-card reveal">
-        <div class="team-avatar">M.</div>
+        <div class="team-avatar"><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=400&q=80" alt="Manon Dubois, coupe et style"></div>
         <h3>Manon Dubois</h3>
         <div class="role">Coupe &amp; Style</div>
         <p class="bio">Une précision millimétrée, pour des coupes qui se portent au quotidien.</p>
       </div>
       <div class="team-card reveal">
-        <div class="team-avatar">T.</div>
+        <div class="team-avatar"><img src="https://images.unsplash.com/photo-1649433658557-54cf58577c68?auto=format&fit=crop&w=400&q=80" alt="Théo Marchand, barbier et coiffeur"></div>
         <h3>Théo Marchand</h3>
         <div class="role">Barbier &amp; Coiffeur</div>
         <p class="bio">L'allure masculine dans les moindres détails, entre tradition et modernité.</p>
       </div>
       <div class="team-card reveal">
-        <div class="team-avatar">L.</div>
-        <h3>Léa Fontaine</h3>
+        <div class="team-avatar"><img src="https://images.unsplash.com/photo-1758598305480-176fb2ee4d5c?auto=format&fit=crop&w=400&q=80" alt="Léo Fontaine, soins et rituels"></div>
+        <h3>Léo Fontaine</h3>
         <div class="role">Soins &amp; Rituels</div>
-        <p class="bio">Créatrice de rituels capillaires pour redonner force et éclat.</p>
+        <p class="bio">Créateur de rituels capillaires pour redonner force et éclat.</p>
       </div>
     </div>
   </div>
@@ -589,21 +590,8 @@
         <div class="contact-line"><span class="lbl">Téléphone</span><span>+33 1 42 00 00 00</span></div>
         <div class="contact-line"><span class="lbl">Email</span><span>bonjour@studio-elegance.fr</span></div>
       </div>
-      <a href="https://www.planity.com/studio-elegance-paris" target="_blank" rel="noopener" class="btn" style="margin-bottom:44px;">Réserver sur Planity <span class="arrow">→</span></a>
-      <div class="contact-divider" style="display:flex; align-items:center; gap:16px; margin-bottom:34px; color:var(--gris); font-size:0.75rem; letter-spacing:0.1em; text-transform:uppercase;">
-        <span style="flex:1; height:1px; background:var(--rose-line);"></span>
-        Ou posez une question
-        <span style="flex:1; height:1px; background:var(--rose-line);"></span>
-      </div>
-      <form onsubmit="event.preventDefault(); this.querySelector('.btn').textContent='Envoyé ✓';">
-        <div class="form-row">
-          <input type="text" placeholder="Nom" required>
-          <input type="tel" placeholder="Téléphone" required>
-        </div>
-        <input type="email" placeholder="Email" required>
-        <textarea placeholder="Votre question ou demande particulière..."></textarea>
-        <button type="submit" class="btn">Envoyer le message <span class="arrow">→</span></button>
-      </form>
+      <a href="https://www.planity.com/studio-elegance-paris" target="_blank" rel="noopener" class="btn" style="margin-bottom:28px;">Réserver sur Planity <span class="arrow">→</span></a>
+      <p style="font-size:0.9rem; color:var(--gris); line-height:1.7;">Une question, une demande particulière ? Appelez-nous directement au <strong style="color:var(--noir); font-weight:500;">+33 1 42 00 00 00</strong>, notre équipe vous répond avec plaisir.</p>
     </div>
   </div>
 </section>
