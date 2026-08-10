@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Studio Élégance — Salon de coiffure haut de gamme à Paris. Coupe, coloration, soins et rituels capillaires sur-mesure.">
 <title>Studio Élégance — Salon de coiffure</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -48,6 +49,13 @@
     display:inline-block;
     margin-bottom:22px;
   }
+
+  /* Accessibilité clavier */
+  a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible{
+    outline:2px solid var(--rose-deep);
+    outline-offset:4px;
+  }
+
   .btn{
     display:inline-flex;
     align-items:center;
@@ -61,6 +69,9 @@
     font-weight:500;
     cursor:pointer;
     background:transparent;
+    appearance:none;
+    -webkit-appearance:none;
+    color:var(--noir);
     position:relative;
     overflow:hidden;
     transition:color .5s var(--ease);
@@ -75,16 +86,21 @@
     transition:transform .55s var(--ease);
     z-index:-1;
   }
+  .btn.light{color:var(--blanc-pur);}
   .btn.light::before{background:var(--blanc-pur);}
   .btn:hover{color:var(--blanc);}
   .btn.light:hover{color:var(--noir);}
   .btn:hover::before{transform:translateX(0);}
   .btn .arrow{transition:transform .5s var(--ease);}
   .btn:hover .arrow{transform:translateX(6px);}
+  .btn:disabled{opacity:0.5; cursor:not-allowed;}
 
   /* reveal */
   .reveal{opacity:0; transform:translateY(36px); transition:opacity 1s var(--ease), transform 1s var(--ease);}
   .reveal.in{opacity:1; transform:translateY(0);}
+  @media (prefers-reduced-motion: reduce){
+    .reveal{opacity:1; transform:none; transition:none;}
+  }
 
   /* -------- NAV -------- */
   header{
@@ -105,14 +121,15 @@
     font-size:1.5rem;
     letter-spacing:0.08em;
     font-weight:500;
-    color:var(--noir);
+    color:var(--blanc-pur);
+    transition:color .4s var(--ease);
   }
   header.scrolled .logo, header.scrolled nav a, header.scrolled .burger span{color:var(--noir);}
-  .logo:not(.scrolled *){}
-  nav{display:flex; gap:44px;}
+  nav{display:flex; align-items:center; gap:44px;}
   nav a{
     font-size:0.75rem; letter-spacing:0.15em; text-transform:uppercase;
     color:var(--blanc-pur); position:relative; padding-bottom:4px;
+    transition:color .4s var(--ease);
   }
   header.scrolled nav a{color:var(--noir);}
   nav a::after{
@@ -123,11 +140,19 @@
   .nav-cta{
     font-size:0.72rem; letter-spacing:0.15em; text-transform:uppercase;
     border:1px solid var(--blanc-pur); padding:10px 22px; color:var(--blanc-pur)!important;
+    transition:border-color .4s var(--ease), color .4s var(--ease);
   }
   header.scrolled .nav-cta{border-color:var(--noir); color:var(--noir)!important;}
-  .burger{display:none; flex-direction:column; gap:5px; cursor:pointer; z-index:200;}
-  .burger span{width:26px; height:1px; background:var(--blanc-pur); transition:.3s;}
+  .burger{
+    display:none; flex-direction:column; gap:5px; cursor:pointer; z-index:200;
+    background:none; border:none; padding:8px; margin:-8px;
+  }
+  .burger span{width:26px; height:1px; background:var(--blanc-pur); transition:transform .35s var(--ease), opacity .35s var(--ease), background .4s var(--ease);}
   header.scrolled .burger span{background:var(--noir);}
+  .burger.active span:nth-child(1){transform:translateY(6px) rotate(45deg);}
+  .burger.active span:nth-child(2){opacity:0;}
+  .burger.active span:nth-child(3){transform:translateY(-6px) rotate(-45deg);}
+  .burger.active span{background:var(--noir)!important;}
 
   /* -------- HERO -------- */
   .hero{
@@ -154,6 +179,9 @@
   @keyframes floatStrand{
     0%,100%{transform:translateY(0) rotate(0deg);}
     50%{transform:translateY(-18px) rotate(1.2deg);}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .hero-strand{animation:none;}
   }
   .hero-inner{
     position:relative; z-index:3;
@@ -192,6 +220,9 @@
     background:var(--rose); animation:scrollLine 2.4s ease-in-out infinite;
   }
   @keyframes scrollLine{0%{left:-100%;}50%{left:0;}100%{left:100%;}}
+  @media (prefers-reduced-motion: reduce){
+    .scroll-cue .line::after{animation:none; left:0;}
+  }
 
   /* -------- SECTION SHARED -------- */
   section{position:relative; padding:150px 0;}
@@ -226,7 +257,7 @@
   .presentation-media .tag strong{display:block; font-family:'Cormorant Garamond',serif; font-size:2.2rem; color:var(--rose); font-weight:500;}
   .presentation-text p{color:var(--noir); line-height:1.9; font-size:1.05rem; font-weight:300; margin-bottom:22px;}
   .presentation-text p:first-of-type{font-family:'Cormorant Garamond',serif; font-size:1.5rem; font-style:italic; color:var(--noir-soft); line-height:1.6;}
-  .stats{display:flex; gap:52px; margin-top:44px;}
+  .stats{display:flex; gap:52px; margin-top:44px; flex-wrap:wrap;}
   .stats div h3{font-size:2.6rem; color:var(--rose-deep); font-weight:500;}
   .stats div span{font-size:0.7rem; letter-spacing:0.15em; text-transform:uppercase; color:var(--gris);}
 
@@ -247,7 +278,7 @@
   .ba-card{}
   .ba-slider{
     position:relative; aspect-ratio:3/4; overflow:hidden; cursor:ew-resize;
-    user-select:none; border:1px solid rgba(250,247,244,0.12);
+    user-select:none; border:1px solid rgba(250,247,244,0.12); touch-action:pan-y;
   }
   .ba-before, .ba-after{
     position:absolute; inset:0; display:flex; align-items:flex-end; justify-content:flex-start;
@@ -263,13 +294,14 @@
   .ba-after .ba-label{right:18px; left:auto; color:var(--noir); background:rgba(255,255,255,0.7);}
   .ba-handle{
     position:absolute; top:0; bottom:0; left:50%; width:2px; background:var(--blanc-pur);
-    transform:translateX(-1px); box-shadow:0 0 18px rgba(0,0,0,0.4);
+    transform:translateX(-1px); box-shadow:0 0 18px rgba(0,0,0,0.4); pointer-events:none;
   }
   .ba-handle::after{
     content:"⟷"; position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
     width:46px; height:46px; border-radius:50%; background:var(--blanc-pur); color:var(--noir);
     display:flex; align-items:center; justify-content:center; font-size:1.1rem;
   }
+  .ba-slider:focus-visible{outline:2px solid var(--rose); outline-offset:4px;}
   .ba-caption{margin-top:20px; font-size:0.85rem; color:rgba(250,247,244,0.65); font-weight:300;}
   .ba-caption strong{color:var(--rose); font-family:'Cormorant Garamond',serif; font-size:1.1rem; font-weight:500; display:block; margin-bottom:4px;}
 
@@ -279,6 +311,9 @@
   .testi-slide{display:none;}
   .testi-slide.active{display:block; animation:fadeUp .8s var(--ease);}
   @keyframes fadeUp{from{opacity:0; transform:translateY(16px);} to{opacity:1; transform:translateY(0);}}
+  @media (prefers-reduced-motion: reduce){
+    .testi-slide.active{animation:none;}
+  }
   .testi-slide p{font-family:'Cormorant Garamond',serif; font-size:1.7rem; font-style:italic; line-height:1.55; color:var(--noir-soft);}
   .testi-name{margin-top:28px; font-size:0.75rem; letter-spacing:0.15em; text-transform:uppercase; color:var(--gris);}
   .testi-name span{color:var(--rose-deep);}
@@ -316,12 +351,13 @@
   input, textarea{
     background:transparent; border:none; border-bottom:1px solid rgba(27,24,21,0.25);
     padding:12px 2px; font-family:'Jost',sans-serif; font-size:0.95rem; color:var(--noir);
-    transition:border-color .3s;
+    transition:border-color .3s; width:100%;
   }
   input::placeholder, textarea::placeholder{color:var(--gris); font-weight:300;}
   input:focus, textarea:focus{outline:none; border-color:var(--rose-deep);}
   textarea{resize:none; min-height:90px;}
   form .btn{justify-self:start; margin-top:10px; color:var(--noir);}
+  .form-status{font-size:0.85rem; color:var(--rose-deep); min-height:1.2em; margin-top:-6px;}
 
   /* -------- FOOTER -------- */
   footer{background:var(--noir); color:rgba(250,247,244,0.75); padding:110px 0 40px;}
@@ -342,8 +378,19 @@
 
   /* -------- RESPONSIVE -------- */
   @media (max-width:980px){
-    nav, .nav-cta{display:none;}
+    nav{
+      display:none;
+    }
+    .nav-cta{display:none;}
     .burger{display:flex;}
+    nav.nav-open{
+      display:flex; position:fixed; inset:0; flex-direction:column;
+      align-items:center; justify-content:center; gap:34px; background:var(--blanc); z-index:150;
+    }
+    nav.nav-open a{color:var(--noir);}
+    nav.nav-open .nav-cta{
+      display:inline-flex; color:var(--noir)!important; border-color:var(--noir);
+    }
     .presentation, .hc-grid{grid-template-columns:1fr; gap:60px;}
     .prestations-grid{grid-template-columns:1fr; gap:56px;}
     .team-grid{grid-template-columns:repeat(2,1fr); row-gap:50px;}
@@ -369,7 +416,7 @@
 
 <header id="siteHeader">
   <div class="logo">STUDIO ÉLÉGANCE</div>
-  <nav>
+  <nav id="mainNav">
     <a href="#presentation">Le Studio</a>
     <a href="#prestations">Prestations</a>
     <a href="#galerie">Galerie</a>
@@ -377,13 +424,15 @@
     <a href="#horaires">Horaires</a>
     <a href="https://www.planity.com/studio-elegance-paris" target="_blank" rel="noopener" class="nav-cta">Rendez-vous</a>
   </nav>
-  <div class="burger" id="burger"><span></span><span></span><span></span></div>
+  <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mainNav">
+    <span></span><span></span><span></span>
+  </button>
 </header>
 
 <!-- ===================== HERO ===================== -->
 <section class="hero" id="hero">
-  <img class="hero-photo" src="https://images.unsplash.com/photo-1781450090585-1a511b7066d9?auto=format&fit=crop&w=1800&q=80" alt="Intérieur du salon Studio Élégance">
-  <svg class="hero-strand" viewBox="0 0 400 800" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+  <img class="hero-photo" src="https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?auto=format&fit=crop&w=1800&q=80" alt="Intérieur du salon Studio Élégance">
+  <svg class="hero-strand" viewBox="0 0 400 800" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" aria-hidden="true">
     <path d="M320 0 C220 140, 380 260, 260 400 C160 520, 340 620, 240 800" stroke="rgba(227,194,187,0.35)" stroke-width="1.5" fill="none"/>
     <path d="M370 0 C270 160, 400 300, 300 440 C210 560, 380 660, 290 800" stroke="rgba(227,194,187,0.18)" stroke-width="1" fill="none"/>
   </svg>
@@ -409,7 +458,7 @@
 <section id="presentation">
   <div class="container presentation">
     <div class="presentation-media reveal">
-      <img src="https://images.unsplash.com/photo-1623171678074-1b04ff0e694f?auto=format&fit=crop&w=1000&q=80" alt="Intérieur du salon avec fauteuils et miroirs">
+      <img src="https://images.unsplash.com/photo-1600948836101-f9ffda59d250?auto=format&fit=crop&w=1000&q=80" alt="Intérieur du salon avec fauteuils et miroirs">
       <div class="tag"><strong>12</strong>années d'expertise capillaire au cœur de Paris</div>
     </div>
     <div class="presentation-text reveal">
@@ -473,25 +522,25 @@
     </div>
     <div class="ba-grid">
       <div class="ba-card reveal">
-        <div class="ba-slider" data-ba>
-          <div class="ba-before"><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=900&q=80" alt="Avant balayage miel"><span class="ba-label">Avant</span></div>
-          <div class="ba-after"><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=900&q=80" alt="Après balayage miel"><span class="ba-label">Après</span></div>
+        <div class="ba-slider" data-ba tabindex="0" role="slider" aria-label="Curseur avant/après balayage miel" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+          <div class="ba-before"><img src="https://images.unsplash.com/photo-1595475884562-073c30d45670?auto=format&fit=crop&w=900&q=80" alt="Avant balayage miel"><span class="ba-label">Avant</span></div>
+          <div class="ba-after"><img src="https://images.unsplash.com/photo-1595475884562-073c30d45670?auto=format&fit=crop&w=900&q=80" alt="Après balayage miel"><span class="ba-label">Après</span></div>
           <div class="ba-handle"></div>
         </div>
         <p class="ba-caption"><strong>Balayage miel</strong>Coloration & coupe dégradée</p>
       </div>
       <div class="ba-card reveal">
-        <div class="ba-slider" data-ba>
-          <div class="ba-before"><img src="https://images.unsplash.com/photo-1649433658557-54cf58577c68?auto=format&fit=crop&w=900&q=80" alt="Avant carré structuré"><span class="ba-label">Avant</span></div>
-          <div class="ba-after"><img src="https://images.unsplash.com/photo-1649433658557-54cf58577c68?auto=format&fit=crop&w=900&q=80" alt="Après carré structuré"><span class="ba-label">Après</span></div>
+        <div class="ba-slider" data-ba tabindex="0" role="slider" aria-label="Curseur avant/après coupe structurée" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+          <div class="ba-before"><img src="https://images.unsplash.com/photo-1580618672591-eb180b1a973f?auto=format&fit=crop&w=900&q=80" alt="Avant carré structuré"><span class="ba-label">Avant</span></div>
+          <div class="ba-after"><img src="https://images.unsplash.com/photo-1580618672591-eb180b1a973f?auto=format&fit=crop&w=900&q=80" alt="Après carré structuré"><span class="ba-label">Après</span></div>
           <div class="ba-handle"></div>
         </div>
         <p class="ba-caption"><strong>Coupe structurée</strong>Précision & brillance</p>
       </div>
       <div class="ba-card reveal">
-        <div class="ba-slider" data-ba>
-          <div class="ba-before"><img src="https://images.unsplash.com/photo-1758518727888-ffa196002e59?auto=format&fit=crop&w=900&q=80" alt="Avant ombré rosé"><span class="ba-label">Avant</span></div>
-          <div class="ba-after"><img src="https://images.unsplash.com/photo-1758518727888-ffa196002e59?auto=format&fit=crop&w=900&q=80" alt="Après ombré rosé"><span class="ba-label">Après</span></div>
+        <div class="ba-slider" data-ba tabindex="0" role="slider" aria-label="Curseur avant/après ombré rosé" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+          <div class="ba-before"><img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=900&q=80" alt="Avant ombré rosé"><span class="ba-label">Avant</span></div>
+          <div class="ba-after"><img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=900&q=80" alt="Après ombré rosé"><span class="ba-label">Après</span></div>
           <div class="ba-handle"></div>
         </div>
         <p class="ba-caption"><strong>Ombré rosé</strong>Patine & soin kératine</p>
@@ -508,7 +557,7 @@
       <h2>Témoignages</h2>
     </div>
     <div class="testi-wrap reveal">
-      <div class="testi-mark">”</div>
+      <div class="testi-mark" aria-hidden="true">”</div>
       <div class="testi-slide active">
         <p>Un moment de calme absolu et un résultat qui dépasse toujours mes attentes. Studio Élégance a changé ma façon de prendre soin de mes cheveux.</p>
         <div class="testi-name">Camille R. — <span>Cliente depuis 3 ans</span></div>
@@ -522,9 +571,9 @@
         <div class="testi-name">Sarah B. — <span>Cliente depuis 5 ans</span></div>
       </div>
       <div class="testi-dots">
-        <button class="active" data-i="0"></button>
-        <button data-i="1"></button>
-        <button data-i="2"></button>
+        <button class="active" data-i="0" aria-label="Témoignage 1"></button>
+        <button data-i="1" aria-label="Témoignage 2"></button>
+        <button data-i="2" aria-label="Témoignage 3"></button>
       </div>
     </div>
   </div>
@@ -542,25 +591,25 @@
     </div>
     <div class="team-grid">
       <div class="team-card reveal">
-        <div class="team-avatar"><img src="https://images.unsplash.com/photo-1758518727888-ffa196002e59?auto=format&fit=crop&w=400&q=80" alt="Camille Laurent, fondatrice"></div>
+        <div class="team-avatar"><img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=400&q=80" alt="Camille Laurent, fondatrice"></div>
         <h3>Camille Laurent</h3>
         <div class="role">Fondatrice · Coloriste</div>
         <p class="bio">Spécialiste des colorations sur-mesure et des balayages naturels.</p>
       </div>
       <div class="team-card reveal">
-        <div class="team-avatar"><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=400&q=80" alt="Manon Dubois, coupe et style"></div>
+        <div class="team-avatar"><img src="https://images.unsplash.com/photo-1595475884562-073c30d45670?auto=format&fit=crop&w=400&q=80" alt="Manon Dubois, coupe et style"></div>
         <h3>Manon Dubois</h3>
         <div class="role">Coupe &amp; Style</div>
         <p class="bio">Une précision millimétrée, pour des coupes qui se portent au quotidien.</p>
       </div>
       <div class="team-card reveal">
-        <div class="team-avatar"><img src="https://images.unsplash.com/photo-1649433658557-54cf58577c68?auto=format&fit=crop&w=400&q=80" alt="Théo Marchand, barbier et coiffeur"></div>
+        <div class="team-avatar"><img src="https://images.unsplash.com/photo-1580618672591-eb180b1a973f?auto=format&fit=crop&w=400&q=80" alt="Théo Marchand, barbier et coiffeur"></div>
         <h3>Théo Marchand</h3>
         <div class="role">Barbier &amp; Coiffeur</div>
         <p class="bio">L'allure masculine dans les moindres détails, entre tradition et modernité.</p>
       </div>
       <div class="team-card reveal">
-        <div class="team-avatar"><img src="https://images.unsplash.com/photo-1758598305480-176fb2ee4d5c?auto=format&fit=crop&w=400&q=80" alt="Léo Fontaine, soins et rituels"></div>
+        <div class="team-avatar"><img src="https://images.unsplash.com/photo-1519699047748-de8e457a634e?auto=format&fit=crop&w=400&q=80" alt="Léo Fontaine, soins et rituels"></div>
         <h3>Léo Fontaine</h3>
         <div class="role">Soins &amp; Rituels</div>
         <p class="bio">Créateur de rituels capillaires pour redonner force et éclat.</p>
@@ -590,8 +639,18 @@
         <div class="contact-line"><span class="lbl">Téléphone</span><span>+33 1 42 00 00 00</span></div>
         <div class="contact-line"><span class="lbl">Email</span><span>bonjour@studio-elegance.fr</span></div>
       </div>
-      <a href="https://www.planity.com/studio-elegance-paris" target="_blank" rel="noopener" class="btn" style="margin-bottom:28px;">Réserver sur Planity <span class="arrow">→</span></a>
-      <p style="font-size:0.9rem; color:var(--gris); line-height:1.7;">Une question, une demande particulière ? Appelez-nous directement au <strong style="color:var(--noir); font-weight:500;">+33 1 42 00 00 00</strong>, notre équipe vous répond avec plaisir.</p>
+      <a href="https://www.planity.com/studio-elegance-paris" target="_blank" rel="noopener" class="btn" style="margin-bottom:36px;">Réserver sur Planity <span class="arrow">→</span></a>
+
+      <form id="contactForm" novalidate>
+        <div class="form-row">
+          <input type="text" name="nom" placeholder="Nom" required>
+          <input type="tel" name="telephone" placeholder="Téléphone">
+        </div>
+        <input type="email" name="email" placeholder="Email" required>
+        <textarea name="message" placeholder="Votre message" required></textarea>
+        <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+        <button type="submit" class="btn">Envoyer un message <span class="arrow">→</span></button>
+      </form>
     </div>
   </div>
 </section>
@@ -621,8 +680,8 @@
       <div class="footer-col">
         <h4>Suivez-nous</h4>
         <div class="socials">
-          <a href="#">Instagram</a>
-          <a href="#">Facebook</a>
+          <a href="#" aria-label="Instagram Studio Élégance">Instagram</a>
+          <a href="#" aria-label="Facebook Studio Élégance">Facebook</a>
         </div>
       </div>
     </div>
@@ -647,46 +706,64 @@
   }, { threshold: 0.15 });
   revealEls.forEach(el => io.observe(el));
 
-  // Mobile burger -> smooth-scroll simple toggle (scrolls to contact for simplicity + basic nav reveal)
+  // Menu mobile (burger) — accessible, avec bouton Rendez-vous visible
   const burger = document.getElementById('burger');
+  const nav = document.getElementById('mainNav');
   let menuOpen = false;
-  burger.addEventListener('click', () => {
-    menuOpen = !menuOpen;
-    const nav = document.querySelector('nav');
-    if (menuOpen) {
-      nav.style.cssText = 'display:flex; position:fixed; inset:0; flex-direction:column; align-items:center; justify-content:center; gap:34px; background:var(--blanc); z-index:150;';
-      nav.querySelectorAll('a').forEach(a => a.style.color = 'var(--noir)');
-    } else {
-      nav.style.cssText = '';
-    }
-  });
-  document.querySelectorAll('nav a').forEach(a => a.addEventListener('click', () => {
-    if (menuOpen) { menuOpen = false; document.querySelector('nav').style.cssText = ''; }
-  }));
 
-  // Before/After sliders
+  function toggleMenu(open){
+    menuOpen = open;
+    nav.classList.toggle('nav-open', menuOpen);
+    burger.classList.toggle('active', menuOpen);
+    burger.setAttribute('aria-expanded', String(menuOpen));
+    burger.setAttribute('aria-label', menuOpen ? 'Fermer le menu' : 'Ouvrir le menu');
+    document.body.style.overflow = menuOpen ? 'hidden' : '';
+  }
+
+  burger.addEventListener('click', () => toggleMenu(!menuOpen));
+  nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    if (menuOpen) toggleMenu(false);
+  }));
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && menuOpen) toggleMenu(false);
+  });
+
+  // Before/After sliders (souris, tactile, clavier)
   document.querySelectorAll('[data-ba]').forEach(slider => {
     const after = slider.querySelector('.ba-after');
     const handle = slider.querySelector('.ba-handle');
     let dragging = false;
+    let currentPct = 50;
 
-    function setPos(clientX){
-      const rect = slider.getBoundingClientRect();
-      let pct = ((clientX - rect.left) / rect.width) * 100;
-      pct = Math.max(0, Math.min(100, pct));
-      after.style.clipPath = `inset(0 0 0 ${pct}%)`;
-      handle.style.left = pct + '%';
+    function setPos(pct){
+      currentPct = Math.max(0, Math.min(100, pct));
+      after.style.clipPath = `inset(0 0 0 ${currentPct}%)`;
+      handle.style.left = currentPct + '%';
+      slider.setAttribute('aria-valuenow', Math.round(currentPct));
     }
-    slider.addEventListener('pointerdown', (e) => { dragging = true; setPos(e.clientX); });
-    window.addEventListener('pointermove', (e) => { if (dragging) setPos(e.clientX); });
+    function setPosFromClientX(clientX){
+      const rect = slider.getBoundingClientRect();
+      setPos(((clientX - rect.left) / rect.width) * 100);
+    }
+
+    slider.addEventListener('pointerdown', (e) => { dragging = true; setPosFromClientX(e.clientX); });
+    window.addEventListener('pointermove', (e) => { if (dragging) setPosFromClientX(e.clientX); });
     window.addEventListener('pointerup', () => dragging = false);
-    slider.addEventListener('touchmove', (e) => { setPos(e.touches[0].clientX); }, {passive:true});
+    slider.addEventListener('touchmove', (e) => { setPosFromClientX(e.touches[0].clientX); }, {passive:true});
+
+    slider.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') { setPos(currentPct - 5); e.preventDefault(); }
+      if (e.key === 'ArrowRight') { setPos(currentPct + 5); e.preventDefault(); }
+    });
   });
 
-  // Testimonials carousel
+  // Testimonials carousel (avec pause au survol/focus)
   const slides = document.querySelectorAll('.testi-slide');
   const dots = document.querySelectorAll('.testi-dots button');
+  const testiWrap = document.querySelector('.testi-wrap');
   let current = 0;
+  let testiTimer = null;
+
   function showSlide(i){
     slides.forEach(s => s.classList.remove('active'));
     dots.forEach(d => d.classList.remove('active'));
@@ -694,8 +771,42 @@
     dots[i].classList.add('active');
     current = i;
   }
-  dots.forEach(d => d.addEventListener('click', () => showSlide(parseInt(d.dataset.i))));
-  setInterval(() => showSlide((current + 1) % slides.length), 6000);
+  function startAutoplay(){
+    stopAutoplay();
+    testiTimer = setInterval(() => showSlide((current + 1) % slides.length), 6000);
+  }
+  function stopAutoplay(){
+    if (testiTimer) clearInterval(testiTimer);
+  }
+  dots.forEach(d => d.addEventListener('click', () => { showSlide(parseInt(d.dataset.i)); startAutoplay(); }));
+  testiWrap.addEventListener('mouseenter', stopAutoplay);
+  testiWrap.addEventListener('mouseleave', startAutoplay);
+  testiWrap.addEventListener('focusin', stopAutoplay);
+  testiWrap.addEventListener('focusout', startAutoplay);
+  startAutoplay();
+
+  // Formulaire de contact (ouvre le client mail avec les infos pré-remplies)
+  const contactForm = document.getElementById('contactForm');
+  const formStatus = document.getElementById('formStatus');
+  contactForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const data = new FormData(contactForm);
+    const nom = (data.get('nom') || '').toString().trim();
+    const email = (data.get('email') || '').toString().trim();
+    const message = (data.get('message') || '').toString().trim();
+
+    if (!nom || !email || !message) {
+      formStatus.textContent = 'Merci de renseigner votre nom, votre email et votre message.';
+      return;
+    }
+
+    const subject = encodeURIComponent(`Demande de contact — ${nom}`);
+    const body = encodeURIComponent(
+      `Nom : ${nom}\nTéléphone : ${data.get('telephone') || '-'}\nEmail : ${email}\n\n${message}`
+    );
+    formStatus.textContent = 'Ouverture de votre messagerie…';
+    window.location.href = `mailto:bonjour@studio-elegance.fr?subject=${subject}&body=${body}`;
+  });
 </script>
 
 </body>
