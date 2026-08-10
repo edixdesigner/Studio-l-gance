@@ -639,18 +639,8 @@
         <div class="contact-line"><span class="lbl">Téléphone</span><span>+33 1 42 00 00 00</span></div>
         <div class="contact-line"><span class="lbl">Email</span><span>bonjour@studio-elegance.fr</span></div>
       </div>
-      <a href="https://www.planity.com/studio-elegance-paris" target="_blank" rel="noopener" class="btn" style="margin-bottom:36px;">Réserver sur Planity <span class="arrow">→</span></a>
-
-      <form id="contactForm" novalidate>
-        <div class="form-row">
-          <input type="text" name="nom" placeholder="Nom" required>
-          <input type="tel" name="telephone" placeholder="Téléphone">
-        </div>
-        <input type="email" name="email" placeholder="Email" required>
-        <textarea name="message" placeholder="Votre message" required></textarea>
-        <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
-        <button type="submit" class="btn">Envoyer un message <span class="arrow">→</span></button>
-      </form>
+      <a href="https://www.planity.com/studio-elegance-paris" target="_blank" rel="noopener" class="btn" style="margin-bottom:28px;">Réserver sur Planity <span class="arrow">→</span></a>
+      <p style="font-size:0.9rem; color:var(--gris); line-height:1.7;">Une question, une demande particulière ? Appelez-nous directement au <strong style="color:var(--noir); font-weight:500;">+33 1 42 00 00 00</strong>, notre équipe vous répond avec plaisir.</p>
     </div>
   </div>
 </section>
@@ -785,28 +775,6 @@
   testiWrap.addEventListener('focusout', startAutoplay);
   startAutoplay();
 
-  // Formulaire de contact (ouvre le client mail avec les infos pré-remplies)
-  const contactForm = document.getElementById('contactForm');
-  const formStatus = document.getElementById('formStatus');
-  contactForm.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const data = new FormData(contactForm);
-    const nom = (data.get('nom') || '').toString().trim();
-    const email = (data.get('email') || '').toString().trim();
-    const message = (data.get('message') || '').toString().trim();
-
-    if (!nom || !email || !message) {
-      formStatus.textContent = 'Merci de renseigner votre nom, votre email et votre message.';
-      return;
-    }
-
-    const subject = encodeURIComponent(`Demande de contact — ${nom}`);
-    const body = encodeURIComponent(
-      `Nom : ${nom}\nTéléphone : ${data.get('telephone') || '-'}\nEmail : ${email}\n\n${message}`
-    );
-    formStatus.textContent = 'Ouverture de votre messagerie…';
-    window.location.href = `mailto:bonjour@studio-elegance.fr?subject=${subject}&body=${body}`;
-  });
 </script>
 
 </body>
